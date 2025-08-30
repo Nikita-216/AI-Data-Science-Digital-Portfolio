@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI & Data Science Portfolio</title>
+
+  <!-- Embedded CSS -->
+  <style>
+    /* General Style */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+      color: white;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.2rem;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #222;
+      padding: 10px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffaf7b;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #3a1c71;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .skill {
+      background: #ffaf7b;
+      margin: 10px;
+      padding: 15px 25px;
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover {
+      transform: scale(1.1);
+      background: #d76d77;
+    }
+
+    /* Projects */
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px;
+      width: 280px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: #f0f0f0;
+    }
+
+    /* Contact */
+    form {
+      text-align: center;
+    }
+
+    input, textarea {
+      width: 80%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .btn {
+      background: #3a1c71;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: #d76d77;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background: #222;
+      color: white;
+      padding: 15px 0;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>AI & Data Science Portfolio</h1>
+    <p>Student | Data Analyst | AI Enthusiast</p>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill">Python</div>
+      <div class="skill">Machine Learning</div>
+      <div class="skill">Deep Learning</div>
+      <div class="skill">Data Visualization</div>
+      <div class="skill">SQL</div>
+      <div class="skill">TensorFlow</div>
+      <div class="skill">Power BI</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="projects">
+      <div class="card">
+        <h3>Stock Price Prediction</h3>
+        <p>Built a machine learning model using LSTM neural networks.</p>
+      </div>
+      <div class="card">
+        <h3>Fake News Detection</h3>
+        <p>Developed an NLP model to classify fake news articles.</p>
+      </div>
+      <div class="card">
+        <h3>Customer Churn Analysis</h3>
+        <p>Predicted telecom customer churn using logistic regression.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required><br>
+      <input type="email" id="email" placeholder="Your Email" required><br>
+      <textarea id="message" placeholder="Your Message" required></textarea><br>
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <p id="response"></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 AI & Data Science Portfolio</p>
+  </footer>
+
+  <!-- Embedded JavaScript -->
+  <script>
+    // Handle contact form submission
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // Prevent form reload
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let message = document.getElementById("message").value;
+
+      // Simple validation
+      if(name && email && message) {
+        document.getElementById("response").innerText = "✅ Thank you, " + name + "! Your message has been sent.";
+        document.getElementById("response").style.color = "green";
+        this.reset();
+      } else {
+        document.getElementById("response").innerText = "⚠️ Please fill all fields.";
+        document.getElementById("response").style.color = "red";
+      }
+    });
+  </script>
+</body>
+</html>
